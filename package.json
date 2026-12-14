@@ -1,0 +1,55 @@
+{
+  "name": "@eternl/wallet-encryption",
+  "version": "0.0.0",
+  "description": "Portable wallet text encryption with synchronous and asynchronous APIs and legacy record support.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tastenkunst/eternl-lib-wallet-encryption.git"
+  },
+  "homepage": "https://github.com/Tastenkunst/eternl-lib-wallet-encryption#readme",
+  "bugs": "https://github.com/Tastenkunst/eternl-lib-wallet-encryption/issues",
+  "packageManager": "pnpm@10.29.3",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "llms.txt"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:package": "node scripts/check-packed.mjs",
+    "test:packed": "pnpm build && node scripts/check-packed.mjs",
+    "llms:generate": "node scripts/generate-llms.mjs",
+    "llms:check": "node scripts/generate-llms.mjs --check",
+    "changeset": "changeset",
+    "version-packages": "changeset version"
+  },
+  "devDependencies": {
+    "@changesets/cli": "3.1.0",
+    "@types/node": "26.6.11",
+    "tsdown": "0.23.8",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@noble/ciphers": "2.4.0",
+    "@noble/hashes": "2.4.0"
+  }
+}

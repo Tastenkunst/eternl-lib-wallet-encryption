@@ -1,0 +1,18 @@
+# @eternl/wallet-encryption
+
+> Portable wallet text encryption with synchronous and asynchronous APIs and legacy record support. Visibility: public. License: Apache-2.0.
+
+## Docs
+
+- [`README.md`](./README.md)
+- [`CHANGELOG.md`](./CHANGELOG.md)
+- [`package.json`](./package.json)
+
+## Entry Points
+
+- [`@eternl/wallet-encryption`](./dist/index.d.mts)
+
+## Optional
+
+- [`LICENSE`](./LICENSE)
+- [`dist/`](./dist/)
