@@ -1,6 +1,6 @@
 import assert                 from 'node:assert/strict'
 import { execFileSync }       from 'node:child_process'
-import { mkdir, mkdtemp, readFile, readdir, rename, rm, symlink, writeFile } from 'node:fs/promises'
+import { access, mkdir, mkdtemp, readFile, readdir, rename, rm, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir }             from 'node:os'
 import { join }               from 'node:path'
 
@@ -22,12 +22,20 @@ try {
   const manifest              = JSON.parse(await readFile(join(packed, 'package.json'), 'utf8'))
   const source                = JSON.parse(await readFile('package.json', 'utf8'))
 
+  const index                 = await readFile(join(packed, 'llms.txt'), 'utf8')
+
+  for (const [, link] of index.matchAll(/\]\((\.\/[^)#]+)(?:#[^)]*)?\)/g)) {
+
+    await access(join(packed, link))
+  }
+
+  assert.deepEqual(await readFile(join(packed, 'CHANGELOG.md')), await readFile('CHANGELOG.md'))
   assert.equal(manifest.name, '@eternl/wallet-encryption')
   assert.equal(manifest.version, source.version)
   assert.equal(manifest.publishConfig.access, 'public')
   assert.equal(manifest.license, 'Apache-2.0')
   assert.deepEqual(await readFile(join(packed, 'LICENSE')), await readFile('LICENSE'))
-  assert.deepEqual((await readdir(packed)).sort(), [ 'LICENSE', 'README.md', 'dist', 'llms.txt', 'package.json' ])
+  assert.deepEqual((await readdir(packed)).sort(), [ 'CHANGELOG.md', 'LICENSE', 'README.md', 'dist', 'llms.txt', 'package.json' ])
   assert.deepEqual(Object.keys(manifest.exports), [ '.' ])
   assert.deepEqual(manifest.dependencies, source.dependencies)
   assert.deepEqual(Object.keys({ ...manifest.dependencies, ...manifest.peerDependencies, ...manifest.optionalDependencies }).sort(),

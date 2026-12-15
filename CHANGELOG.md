@@ -1,5 +1,9 @@
 # @eternl/wallet-encryption
 
+## Unreleased
+
+- Include the changelog in the npm archive so the package index works offline.
+
 ## 0.70.1
 
 ### Initial release
