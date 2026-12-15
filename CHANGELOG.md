@@ -1,5 +1,11 @@
 # @eternl/wallet-encryption
 
+## 0.72.0
+
+### Minor Changes
+
+- Align this package with the 0.72.0 release of the Eternl libraries.
+
 ## 0.71.0
 
 ### Minor Changes
