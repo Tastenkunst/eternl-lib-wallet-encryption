@@ -1,6 +1,6 @@
 {
   "name": "@eternl/wallet-encryption",
-  "version": "0.77.0",
+  "version": "0.78.0",
   "description": "Portable wallet text encryption with synchronous and asynchronous APIs and legacy record support.",
   "license": "Apache-2.0",
   "repository": {
